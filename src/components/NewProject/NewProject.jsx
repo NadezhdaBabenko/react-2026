@@ -1,0 +1,72 @@
+import { useRef } from "react";
+import styles from "./NewProject.module.scss";
+
+export default function NewProject({ setIsCreating, addProject }) {
+  const titleInputRef = useRef();
+  const descriptionInputRef = useRef();
+  const dateInputRef = useRef();
+
+  function saveProject(event) {
+    event.preventDefault();
+    const isProjectValid =
+      titleInputRef.current.value &&
+      descriptionInputRef.current.value &&
+      dateInputRef.current.value;
+
+    if (isProjectValid) {
+      const newProject = {
+        id: Date.now(),
+        title: titleInputRef.current.value,
+        description: descriptionInputRef.current.value,
+        date: dateInputRef.current.value,
+      };
+
+      addProject(newProject);
+    }
+  }
+
+  function cancelCreating(event) {
+    event.preventDefault();
+    setIsCreating(false);
+  }
+
+  return (
+    <form className={styles["new-project"]}>
+      <div className={styles["new-project__btns"]}>
+        <button
+          className={styles["new-project__btn-cancel"]}
+          onClick={cancelCreating}
+        >
+          Cancel
+        </button>
+        <button
+          onClick={saveProject}
+          className={styles["new-project__btn-save"]}
+        >
+          Save
+        </button>
+      </div>
+
+      <label htmlFor="title">Title</label>
+      <input ref={titleInputRef} id="title" type="text" required />
+
+      <label htmlFor="description">Description</label>
+      <textarea
+        ref={descriptionInputRef}
+        id="description"
+        rows="2"
+        className={styles["new-project__description"]}
+        required
+      />
+
+      <label htmlFor="date">Date</label>
+      <input
+        ref={dateInputRef}
+        id="date"
+        type="date"
+        className={styles["new-project__date"]}
+        required
+      />
+    </form>
+  );
+}

@@ -1,0 +1,32 @@
+.empty-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
+    height: 100%;       
+    text-align: center;      
+    &__title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 10px;    
+    }
+    &__text {
+        font-size: 18px;
+        margin-bottom: 10px;    
+    }
+    &__button {
+        background-color: #a19c9ca8;
+        padding: 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        color: white;
+        &:hover {
+            background-color: #a19c9cc4;
+        }
+    }
+    &__img {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,61 @@
+.tasks {
+    padding-top: 24px;
+    &__title {
+        font-size: 20px;
+    }
+    &__add-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    &__input {
+        margin-right: 16px;
+        width: 200px;
+        background-color: rgb(218, 217, 217);
+    }
+    &__add-button {
+        font-size: 12px;
+        cursor: pointer;
+        padding: 4px 16px;
+        border-radius: 4px;
+        color: rgb(48, 48, 48);
+        background-color: rgb(255, 255, 255);
+        &:hover {
+            background-color: rgb(218, 217, 217);
+        }
+    }
+    &__list {
+        background-color: rgb(196 196 196 / 38%);
+        border-radius: 8px; 
+    }
+    &__item {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #9E9E9E;
+        padding: 8px;
+        margin: 8px;
+        &:last-child {
+            border-bottom: 1px solid transparent;
+        }
+    }
+    &__item-title {
+        font-size: 14px;
+        color: rgb(48, 48, 48); 
+        text-decoration: none;
+    }
+    &__item-btn {
+        font-size: 12px;
+        cursor: pointer;
+        padding: 4px 16px;
+        border-radius: 4px;
+        color: rgb(48, 48, 48);
+        background-color: rgb(255, 255, 255);
+        &:hover {
+            background-color: rgb(218, 217, 217);
+        }
+    }
+}

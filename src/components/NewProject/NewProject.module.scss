@@ -1,0 +1,44 @@
+.new-project {
+    display: flex;
+    flex-direction: column;
+    &__btns{
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        margin-bottom: 24px;
+        & > button {
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            min-width: 150px;
+        }
+    }
+    &__btn-cancel {
+        color: black;
+        margin-right: 8px;
+        &:hover {
+            background-color: #a19c9c7c;
+        }
+    }
+    &__btn-save {
+        color: white;
+        background-color: rgba(0, 0, 0, 0.526);
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.857);
+        }   
+    }
+    & > label {
+        color: darkslategray;
+        font-size: 16px;
+        margin-bottom: 8px;
+        &:not(:first-child) {
+            margin-top: 8px;
+        }
+    }
+    &__date {
+        width: 150px;
+    }
+    &__description {
+        resize: none;
+    }
+}
