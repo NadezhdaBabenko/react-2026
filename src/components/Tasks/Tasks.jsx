@@ -1,7 +1,15 @@
 import { useRef } from "react";
+
+import { useLayout } from "../../store/LayoutContext.jsx";
+
 import styles from "./Tasks.module.scss";
 
-export default function Tasks({ tasks, selectedProject, addTask, clearTask }) {
+export default function Tasks() {
+  const {
+    deleteTaskFromSelectedProject,
+    addTaskToSelectedProject,
+    selectedProject,
+  } = useLayout();
   const input = useRef();
 
   function handleAddTask() {
@@ -13,12 +21,8 @@ export default function Tasks({ tasks, selectedProject, addTask, clearTask }) {
       title: currentTask,
     };
 
-    addTask(selectedProject.id, newTask);
+    addTaskToSelectedProject(selectedProject.id, newTask);
     input.current.value = "";
-  }
-
-  function clearCurrentTask(id) {
-    clearTask(selectedProject.id, id);
   }
 
   return (
@@ -34,11 +38,13 @@ export default function Tasks({ tasks, selectedProject, addTask, clearTask }) {
         </button>
       </div>
       <ul className={styles.tasks__list}>
-        {tasks.map((task) => (
+        {selectedProject.tasks.map((task) => (
           <li key={task.id} className={styles.tasks__item}>
             <div className={styles["tasks__item-title"]}>{task.title}</div>
             <button
-              onClick={() => clearCurrentTask(task.id)}
+              onClick={() =>
+                deleteTaskFromSelectedProject(selectedProject.id, task.id)
+              }
               className={styles["tasks__item-btn"]}
             >
               Clear

@@ -1,10 +1,13 @@
 import { useRef } from "react";
 import styles from "./NewProject.module.scss";
+import { useLayout } from "../../store/LayoutContext.jsx";
 
-export default function NewProject({ setIsCreating, addProject }) {
+export default function NewProject() {
   const titleInputRef = useRef();
   const descriptionInputRef = useRef();
   const dateInputRef = useRef();
+
+  const { addProject, cancelCreating } = useLayout();
 
   function saveProject(event) {
     event.preventDefault();
@@ -25,9 +28,9 @@ export default function NewProject({ setIsCreating, addProject }) {
     }
   }
 
-  function cancelCreating(event) {
+  function handleCancelCreating(event) {
     event.preventDefault();
-    setIsCreating(false);
+    cancelCreating();
   }
 
   return (
@@ -35,7 +38,7 @@ export default function NewProject({ setIsCreating, addProject }) {
       <div className={styles["new-project__btns"]}>
         <button
           className={styles["new-project__btn-cancel"]}
-          onClick={cancelCreating}
+          onClick={handleCancelCreating}
         >
           Cancel
         </button>

@@ -1,16 +1,15 @@
+import { useLayout } from "../../store/LayoutContext.jsx";
+
 import Tasks from "../Tasks/Tasks";
 import styles from "./ProjectDetails.module.scss";
 
-export default function ProjectDetails({
-  project,
-  deleteProject,
-  addTask,
-  deleteTask,
-}) {
+export default function ProjectDetails() {
+  const { deleteProject, selectedProject } = useLayout();
+
   return (
     <div className={styles.projectDetails}>
       <div className={styles.projectDetails__header}>
-        <p className={styles.projectDetails__title}>{project.title}</p>
+        <p className={styles.projectDetails__title}>{selectedProject.title}</p>
         <button
           onClick={deleteProject}
           className={styles.projectDetails__button}
@@ -19,16 +18,11 @@ export default function ProjectDetails({
         </button>
       </div>
 
-      <p className={styles.projectDetails__date}>{project.date}</p>
+      <p className={styles.projectDetails__date}>{selectedProject.date}</p>
       <p className={styles.projectDetails__description}>
-        {project.description}
+        {selectedProject.description}
       </p>
-      <Tasks
-        tasks={project.tasks}
-        selectedProject={project}
-        addTask={addTask}
-        clearTask={deleteTask}
-      />
+      <Tasks />
     </div>
   );
 }

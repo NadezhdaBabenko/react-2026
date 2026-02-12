@@ -1,8 +1,7 @@
-export default function SideBar({
-  projects,
-  createNewProject,
-  handleProjectDetails,
-}) {
+import { useLayout } from "../../store/LayoutContext.jsx";
+
+export default function SideBar() {
+  const { state, createNewProject, selectProject } = useLayout();
   return (
     <aside className="w-1/4 h-screen bg-black py-4 px-4">
       <h2 className="text-white text-2xl text-center py-4 tracking-wide font-bold mb-8">
@@ -15,11 +14,11 @@ export default function SideBar({
         + New Project
       </button>
       <ul className="mt-8">
-        {projects.map((project) => (
+        {state.projects.map((project) => (
           <li
             key={project.id}
             className="text-stone-400 py-2 px-4 rounded-md hover:bg-stone-800 hover:text-white cursor-pointer"
-            onClick={() => handleProjectDetails(project)}
+            onClick={() => selectProject(project)}
           >
             {project.title}
           </li>

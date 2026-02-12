@@ -1,10 +1,10 @@
+import { useLayout } from "../../store/LayoutContext.jsx";
+
 import styles from "./EmptyList.module.scss";
 import noProjectsImg from "../../assets/no-projects.png";
 
-export default function EmptyList({ setIsCreating }) {
-  function createNewProject() {
-    setIsCreating(true);
-  }
+export default function EmptyList() {
+  const { createNewProject } = useLayout();
 
   return (
     <div className={styles["empty-list"]}>
